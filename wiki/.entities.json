@@ -1,0 +1,239 @@
+{
+  "entities": [
+    {
+      "id": "karpathy-llm-wiki",
+      "type": "Concept",
+      "name": "LLM Wiki",
+      "confidence": 0.92,
+      "attributes": {
+        "creator": "Andrej Karpathy",
+        "firstPublished": "2026-04-04",
+        "coreInsight": "停止重复推导，开始编译",
+        "repository": "github.com/karpathy/llm-wiki"
+      },
+      "relationships": [
+        {"to": "ragr", "type": "contrastsWith", "confidence": 0.90, "note": "RAG检索后遗忘 vs Wiki积累复利"},
+        {"to": "agentmemory", "type": "extendedBy", "confidence": 0.95, "note": "v2 gist基于agentmemory实践总结"}
+      ]
+    },
+    {
+      "id": "llm-wiki-v2",
+      "type": "Concept",
+      "name": "LLM Wiki v2",
+      "confidence": 0.88,
+      "attributes": {
+        "creator": "agentmemory team",
+        "published": "2026-04-13",
+        "basedOn": "karpathy-llm-wiki"
+      },
+      "relationships": [
+        {"to": "karpathy-llm-wiki", "type": "extends", "confidence": 0.95},
+        {"to": "confidence-scoring", "type": "implements", "confidence": 0.92},
+        {"to": "knowledge-graph", "type": "implements", "confidence": 0.90},
+        {"to": "consolidation-tiers", "type": "implements", "confidence": 0.88}
+      ]
+    },
+    {
+      "id": "ragr",
+      "type": "Concept",
+      "name": "RAG",
+      "confidence": 0.90,
+      "attributes": {
+        "fullName": "Retrieval-Augmented Generation",
+        "behavior": "检索后遗忘，无积累"
+      },
+      "relationships": [
+        {"to": "karpathy-llm-wiki", "type": "contrastedBy", "confidence": 0.90}
+      ]
+    },
+    {
+      "id": "agentmemory",
+      "type": "Project",
+      "name": "agentmemory",
+      "confidence": 0.85,
+      "attributes": {
+        "type": "AI Agent记忆引擎",
+        "platform": "AI Coding Agents"
+      },
+      "relationships": [
+        {"to": "llm-wiki-v2", "type": "inspirationSource", "confidence": 0.92}
+      ]
+    },
+    {
+      "id": "confidence-scoring",
+      "type": "Mechanism",
+      "name": "置信度评分",
+      "confidence": 0.88,
+      "attributes": {
+        "description": "每个事实携带0-1置信分，基于来源数量/时效/矛盾检测动态调整",
+        "decayRule": "每30天未访问-0.05"
+      },
+      "relationships": [
+        {"to": "supersession", "type": "uses", "confidence": 0.85}
+      ]
+    },
+    {
+      "id": "supersession",
+      "type": "Mechanism",
+      "name": "迭代覆盖",
+      "confidence": 0.85,
+      "attributes": {
+        "description": "新信息更新旧断言时，旧断言标记superseded并链接新版本"
+      }
+    },
+    {
+      "id": "knowledge-graph",
+      "type": "Architecture",
+      "name": "知识图谱",
+      "confidence": 0.85,
+      "attributes": {
+        "vs": "扁平页面",
+        "components": ["实体提取", "带类型关系", "图遍历查询"]
+      }
+    },
+    {
+      "id": "consolidation-tiers",
+      "type": "Mechanism",
+      "name": "四层记忆",
+      "confidence": 0.83,
+      "attributes": {
+        "layers": ["Working Memory", "Episodic Memory", "Semantic Memory", "Procedural Memory"]
+      }
+    },
+    {
+      "id": "claude-code",
+      "type": "Tool",
+      "name": "Claude Code",
+      "confidence": 0.90,
+      "attributes": {
+        "developer": "Anthropic",
+        "platform": "AI Coding Agent"
+      },
+      "relationships": [
+        {"to": "subagent", "type": "hasFeature", "confidence": 0.88},
+        {"to": "verification-mode", "type": "hasFeature", "confidence": 0.90}
+      ]
+    },
+    {
+      "id": "boris-tips",
+      "type": "Collection",
+      "name": "Boris 6条",
+      "confidence": 0.85,
+      "attributes": {
+        "date": "2026-04-16",
+        "source": "Claude Code官方团队",
+        "highlights": ["Auto Mode", "验证模式", "Recaps", "Focus Mode"]
+      }
+    },
+    {
+      "id": "thariq-tips",
+      "type": "Collection",
+      "name": "Thariq Tips",
+      "confidence": 0.82,
+      "attributes": {
+        "date": "2026-04-16",
+        "source": "Claude Code核心贡献者"
+      },
+      "relationships": [
+        {"to": "skills-9-types", "type": "authored", "confidence": 0.88}
+      ]
+    },
+    {
+      "id": "skills-9-types",
+      "type": "Taxonomy",
+      "name": "Skills 9类分类法",
+      "confidence": 0.88,
+      "attributes": {
+        "author": "Thariq",
+        "date": "2026-03-17",
+        "types": ["Library Reference", "Product Verification", "Business Process", "Runbooks"]
+      }
+    },
+    {
+      "id": "subagent",
+      "type": "Feature",
+      "name": "Subagent",
+      "confidence": 0.88,
+      "attributes": {
+        "description": "上下文管理工具，不是并行工具",
+        "memory": "user/project/local三层持久化"
+      }
+    },
+    {
+      "id": "verification-mode",
+      "type": "Feature",
+      "name": "验证模式",
+      "confidence": 0.90,
+      "attributes": {
+        "description": "给Claude一个验证手段，它会迭代直到对",
+        "priority": "最高"
+      }
+    },
+    {
+      "id": "getnote",
+      "type": "App",
+      "name": "Get笔记",
+      "confidence": 0.72,
+      "attributes": {
+        "platform": "手机端",
+        "mcp": "github.com/iswalle/getnote-mcp",
+        "skill": "clawhub install getnote"
+      }
+    },
+    {
+      "id": "multica",
+      "type": "Project",
+      "name": "Multica",
+      "confidence": 0.78,
+      "attributes": {
+        "founder": "Jiayuan Zhang",
+        "description": "统一管理Claude Code/Codex CLI等AI编程Agent"
+      }
+    },
+    {
+      "id": "andrej-karpathy-skills",
+      "type": "Project",
+      "name": "andrej-karpathy-skills",
+      "confidence": 0.80,
+      "attributes": {
+        "stars": "37000+",
+        "format": "CLAUDE.md文件",
+        "source": "forrestchang (forked to multica-ai)"
+      },
+      "relationships": [
+        {"to": "claude-code", "type": "optimizes", "confidence": 0.85},
+        {"to": "multica", "type": "managedBy", "confidence": 0.78}
+      ]
+    },
+    {
+      "id": "juhaicourse",
+      "type": "Business",
+      "name": "巨海课程",
+      "confidence": 0.75,
+      "attributes": {
+        "founder": "成杰",
+        "mainCourse": "商业真经",
+        "priceRange": "8000-15000元/人",
+        "scale": "1200+企业, 1000+团队成员"
+      }
+    },
+    {
+      "id": "wangchong",
+      "type": "Business",
+      "name": "王冲课程",
+      "confidence": 0.72,
+      "attributes": {
+        "company": "今智塔",
+        "claimedRevenue": "8亿/年",
+        "priceRange": "3.98万/人",
+        "employees": "2人(总公司社保)"
+      },
+      "relationships": [
+        {"to": "juhaicourse", "type": "competitorOf", "confidence": 0.75}
+      ]
+    }
+  ],
+  "lastUpdated": "2026-04-20",
+  "updatedBy": "薛沁的 OpenClaw",
+  "note": "置信度基于来源可靠性和一致性综合评估"
+}
